@@ -1,38 +1,72 @@
 package com.student.main;
 
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.HashSet;
-import java.util.LinkedHashSet;
-
-import com.student.model.Student;
-import com.student.service.*;
+import com.student.service.StudentService;
+import java.util.Scanner;
 
 public class MainApp {
 
     public static void main(String[] args) {
 
-        // ArrayList
-        ArrayListService arrayService = new ArrayListService();
-        ArrayList<Student> list = arrayService.createStudentList();
-        arrayService.display(list);
+        Scanner sc = new Scanner(System.in);
+        StudentService service = new StudentService();
 
-        // Duplicate Check
-        DuplicateService duplicateService = new DuplicateService();
-        duplicateService.addStudent(list, new Student(1, "Duplicate", "Java"));
+        while (true) {
 
-        // HashSet
-        HashSetService hashSetService = new HashSetService();
-        HashSet<Student> hashSet = hashSetService.createSet(list);
-        hashSetService.display(hashSet);
+            System.out.println("\n===== Student Management System =====");
+            System.out.println("1. Add Student");
+            System.out.println("2. View Students");
+            System.out.println("3. Delete Student");
+            System.out.println("4. Update Student");
+            System.out.println("5. Exit");
+            System.out.print("Enter choice: ");
 
-        // LinkedHashSet
-        LinkedHashSetService linkedHashSetService = new LinkedHashSetService();
-        LinkedHashSet<Student> linkedHashSet = linkedHashSetService.createSet(list);
-        linkedHashSetService.display(linkedHashSet);
+            int choice = sc.nextInt();
+            sc.nextLine();
 
-        // Iterator
-        IteratorService iteratorService = new IteratorService();
-        iteratorService.traverse(hashSet);
+            switch (choice) {
+
+                case 1:
+                    System.out.print("Enter Name: ");
+                    String name = sc.nextLine();
+
+                    System.out.print("Enter Course: ");
+                    String course = sc.nextLine();
+
+                    service.addStudent(name, course);
+                    break;
+
+                case 2:
+                    service.displayStudents();
+                    break;
+
+                case 3:
+                    System.out.print("Enter ID to delete: ");
+                    int id = sc.nextInt();
+
+                    service.deleteStudent(id);
+                    break;
+
+                case 4:
+                    System.out.print("Enter ID to update: ");
+                    int updateId = sc.nextInt();
+                    sc.nextLine();
+
+                    System.out.print("Enter new name: ");
+                    String newName = sc.nextLine();
+
+                    System.out.print("Enter new course: ");
+                    String newCourse = sc.nextLine();
+
+                    service.updateStudent(updateId, newName, newCourse);
+                    break;
+
+                case 5:
+                    System.out.println("Exiting...");
+                    return;
+
+                default:
+                    System.out.println("Invalid choice!");
+            }
+        }
     }
 }
